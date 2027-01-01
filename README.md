@@ -7,7 +7,7 @@
 <p align="center"><strong>Your ring. Your data. Kept close.</strong></p>
 
 <p align="center">
-  A local-first, open-source Flutter companion for the COLMI R12 smart ring.<br />
+  A local-first, open-source Flutter companion for the COLMI R09, R10 and R12 smart ring.<br />
   Clear daily readings. Thoughtful details. No account or subscription in the current app.
 </p>
 
