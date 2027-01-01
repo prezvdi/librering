@@ -64,9 +64,23 @@ class R12SyncProgress {
 class ColmiQringDriver implements RingDriver {
   ColmiQringDriver(this.transport);
 
-  static const Set<String> physicallyVerifiedFirmwareVersions = <String>{
-    'RT11CR_1.00.09_260424',
-  };
+static const Set<String> physicallyVerifiedFirmwareVersions = <String>{
+  'RT11CR_1.00.09_260424', // R12
+};
+
+static const Set<String> acceptedFirmwareFamilies = <String>{
+  'RT11CR', // R12
+  'RY03CR', // R10, R09, R02, R06
+  'RT02CR', // R02, R09 (early hardware)
+};
+
+static bool isFirmwareAccepted(String? firmwareVersion) {
+  if (firmwareVersion == null) return false;
+  if (physicallyVerifiedFirmwareVersions.contains(firmwareVersion)) {
+    return true;
+  }
+  return ColmiQringProfile.isKnownFirmwareFamily(firmwareVersion);
+}
 
   final RingBleTransport transport;
   StreamSubscription<List<int>>? _commandNotificationSubscription;
@@ -78,14 +92,14 @@ class ColmiQringDriver implements RingDriver {
   RingConnection? _connection;
 
   @override
-  String get driverId => 'colmi-qring-v1';
+  String get driverId => 'colmi-qring-v2';
 
   @override
-  String get displayName => 'COLMI QRing family';
+  String get displayName => 'COLMI QRing family (R09,R10,R12)';
 
   @override
   bool matchesAdvertisement(RingAdvertisement advertisement) =>
-      ColmiQringProfile.isR12Advertisement(advertisement);
+      ColmiQringProfile.isSupportedAdvertisement(advertisement);
 
   @override
   Future<RingConnection> connect(RingPeripheral peripheral) async {
@@ -855,7 +869,7 @@ class ColmiQringDriver implements RingDriver {
   }) async {
     final connection = _connection;
     if (connection == null) {
-      throw StateError('R12 sync requires a connected ring.');
+      throw StateError('Sync requires a connected ring.');
     }
     final validation = ColmiQringProfile.validateServices(connection.services);
     if (!validation.isSupported) {
@@ -865,12 +879,14 @@ class ColmiQringDriver implements RingDriver {
     final startedAt = DateTime.now();
     onProgress?.call(const R12SyncProgress(phase: R12SyncPhase.metadata));
     final firmware = await _readFirmware(connection);
-    if (!physicallyVerifiedFirmwareVersions.contains(firmware.$1)) {
-      throw UnsupportedFirmwareException(
-        'Read-only sync is not enabled for firmware '
-        '${firmware.$1 ?? 'unavailable'}. A model-specific capture is required.',
-      );
-    }
+  if (!isFirmwareAccepted(firmware.$1)) {
+   throw UnsupportedFirmwareException(
+    'Read-only sync is not enabled for firmware '
+    '${firmware.$1 ?? 'unavailable'}. '
+    'Accepted families: ${acceptedFirmwareFamilies.join(', ')}. '
+    'A model-specific capture is required for other firmware.',
+  );
+}
     final timeRequest = createSetTimeRequest(startedAt);
     parseSetTimeResponse(
       (await _requestCommand(
