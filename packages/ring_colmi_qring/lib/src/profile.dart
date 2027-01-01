@@ -99,6 +99,7 @@ abstract final class ColmiQringProfile {
     'RT11CR', // R12
     'RY03CR', // R10, R09, R02, R06
     'RT02CR', // R02, R09 (early hardware)
+    'RT09', // R09
   };
 
   // --- Service validation ----------------------------------------------
