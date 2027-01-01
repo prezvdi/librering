@@ -813,10 +813,10 @@ class RingPairingController extends Notifier<RingPairingState> {
         );
       }
       await _syncAndStore(client);
-    } catch (_) {
+    } catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(
-        syncError: 'Sync stopped safely. Existing local data was not replaced.',
+        syncError: 'Sync stopped safely. Details: $e',
       );
     } finally {
       await _releaseSync(client);
@@ -891,12 +891,11 @@ class RingPairingController extends Notifier<RingPairingState> {
         evidence: evidence,
       );
       await _syncAndStore(client);
-    } catch (_) {
+    } catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(
         phase: RingPairingPhase.failed,
-        syncError:
-            'The quick sync stopped safely. Existing local data was preserved.',
+        syncError: 'Quick sync stopped safely. Details: $e',
       );
     } finally {
       await _releaseSync(client);
