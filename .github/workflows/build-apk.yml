@@ -19,6 +19,14 @@ jobs:
           flutter-version: '3.47.x'
           channel: stable
 
+      - name: Set up signing key
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > apps/mobile/android/app/librering-key.jks
+          echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" > apps/mobile/android/key.properties
+          echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> apps/mobile/android/key.properties
+          echo "keyAlias=${{ secrets.KEY_ALIAS }}" >> apps/mobile/android/key.properties
+          echo "storeFile=${{ github.workspace }}/apps/mobile/android/app/librering-key.jks" >> apps/mobile/android/key.properties
+
       - name: Install dependencies
         working-directory: apps/mobile
         run: flutter pub get
@@ -30,12 +38,18 @@ jobs:
           --dart-define=LIBRERING_DEMO=false
           --dart-define=LIBRERING_CAPTURE=false
 
+      - name: Read version
+        id: version
+        run: |
+          VERSION=$(grep '^version:' apps/mobile/pubspec.yaml | awk '{print $2}' | tr '+' '-')
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: LibreRing R09+R10 build ${{ github.run_number }}
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: LibreRing ${{ steps.version.outputs.tag }}
           files: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
           body: |
-            Automated build with R09 and R10 support.
+            Automated build.
             Commit: ${{ github.sha }}
