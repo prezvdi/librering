@@ -23,7 +23,7 @@ abstract final class ColmiQringProfile {
 
   // --- Advertisement name matching -------------------------------------
 
- static final _r12Name = RegExp(r'^(COLMI )?R(09|10|12)_.*$', caseSensitive: false);
+  static final _r12Name = RegExp(r'^(COLMI )?R12_.*$', caseSensitive: false);
   static final _r10Name = RegExp(
     r'^(COLMI\s+)?R10_.*$',
     caseSensitive: false,
@@ -39,10 +39,7 @@ abstract final class ColmiQringProfile {
 
   /// Matches a verified COLMI R12 advertisement.
   static bool isR12Advertisement(RingAdvertisement advertisement) =>
-    _r12Name.hasMatch(advertisement.name.trim()) ||
-    advertisement.serviceUuids
-        .map((uuid) => uuid.toLowerCase())
-        .contains(commandService);
+      _r12Name.hasMatch(advertisement.name.trim());
 
   /// Matches a COLMI R10 advertisement (with or without the COLMI prefix).
   static bool isR10Advertisement(RingAdvertisement advertisement) =>

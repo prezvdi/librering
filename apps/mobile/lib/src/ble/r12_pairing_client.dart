@@ -99,15 +99,15 @@ class PhysicalR12PairingClient
       .map(
         (advertisement) => RingPairingCandidate(
           advertisement: advertisement,
-          exact: ColmiQringProfile.isR12Advertisement(advertisement),
+          exact: ColmiQringProfile.isSupportedAdvertisement(advertisement),
         ),
       );
 
   @override
   Future<RingPairingEvidence> connect(RingAdvertisement advertisement) async {
-    if (!ColmiQringProfile.isR12Advertisement(advertisement)) {
+    if (!ColmiQringProfile.isSupportedAdvertisement(advertisement)) {
       throw const UnsupportedFirmwareException(
-        'This candidate advertises a QRing-family service but not an exact COLMI R12 name.',
+        'This candidate advertises a QRing-family service but not a supported COLMI ring name.',
       );
     }
     final connection = await _driver.connect(

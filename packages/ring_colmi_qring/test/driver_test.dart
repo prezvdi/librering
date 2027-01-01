@@ -13,12 +13,14 @@ void main() {
       name: 'Unknown',
       serviceUuids: <String>{ColmiQringProfile.commandService},
     );
-    const wrong = RingAdvertisement(deviceId: '3', name: 'COLMI R09_A1');
+    const r09 = RingAdvertisement(deviceId: '3', name: 'COLMI R09_A1');
 
     expect(ColmiQringProfile.isR12Advertisement(r12), isTrue);
     expect(ColmiQringProfile.isInclusiveCandidate(family), isTrue);
     expect(ColmiQringProfile.isR12Advertisement(family), isFalse);
-    expect(ColmiQringProfile.isInclusiveCandidate(wrong), isFalse);
+    expect(ColmiQringProfile.isR12Advertisement(r09), isFalse);
+    expect(ColmiQringProfile.isSupportedAdvertisement(r09), isTrue);
+    expect(ColmiQringProfile.isInclusiveCandidate(r09), isTrue);
   });
 
   test(
@@ -176,7 +178,7 @@ void main() {
       expect(result.partial, isEmpty);
       expect(result.completed, hasLength(6));
       expect(result.dataset, isNotNull);
-      expect(result.dataset!.source.driverId, 'colmi-qring-v1');
+      expect(result.dataset!.source.driverId, 'colmi-qring-v2');
       expect(result.dataset!.source.firmwareVersion, 'RT11CR_1.00.09_260424');
       expect(result.dataset!.batteryLevel, 73);
       expect(result.dataset!.recordCount, 0);
