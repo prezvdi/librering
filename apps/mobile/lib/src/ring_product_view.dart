@@ -231,7 +231,7 @@ class RingProductView {
         label: 'Recovery',
         value: '—',
         status: 'Protected',
-        explanation: 'Not calculated: verified R12 inputs are not sufficient for a defensible recovery result.',
+        explanation: 'Not calculated: verified ring inputs are not sufficient for a defensible recovery result.',
         source: 'LibreRing decision',
         confidence: ProductConfidence.unavailable,
         route: '/recovery',

@@ -255,9 +255,9 @@ class RingSyncStatusCard extends StatelessWidget {
 String _syncErrorCopy(BuildContext context, String? error, String fallback) {
   if (!isPortuguese(context)) return error ?? fallback;
   return switch (error) {
-    'More than one R12 was found. Use device setup to choose one.' => 'Foi encontrado mais de um R12. Abra a configuração do anel para escolher um.',
-    'The R12 is connected elsewhere or is not advertising. Force-close QRing, wake the ring, and try again.' => 'O R12 está ligado a outra aplicação ou não está visível. Feche completamente o QRing, ative o anel e tente novamente.',
-    'A nearby QRing-family device was seen, but it did not advertise its R12 identity. Keep it close and try again.' => 'Foi detetado um dispositivo da família QRing, mas não foi possível confirmar que é um R12. Mantenha-o perto e tente novamente.',
+    'More than one ring was found. Use device setup to choose one.' => 'Foi encontrado mais de um anel. Abra a configuração do anel para escolher um.',
+    'The ring is connected elsewhere or is not advertising. Force-close QRing, wake the ring, and try again.' => 'O anel está ligado a outra aplicação ou não está visível. Feche completamente o QRing, ative o anel e tente novamente.',
+    'A nearby QRing-family device was seen, but it did not advertise a supported ring identity. Keep it close and try again.' => 'Foi detetado um dispositivo da família QRing, mas não foi possível confirmar que é um anel suportado. Mantenha-o perto e tente novamente.',
     'Sync stopped safely. Existing local data was not replaced.' ||
     'The quick sync stopped safely. Existing local data was preserved.' => 'A sincronização parou em segurança. O histórico já guardado neste telemóvel foi preservado.',
     'Some ring data could not be read. Available records were saved; try syncing again.' => 'Não foi possível ler todos os dados do anel. Os registos disponíveis foram guardados; tente sincronizar novamente.',
@@ -276,7 +276,7 @@ String _duration(Duration value) {
   final english = switch (stage) {
     RingSyncStage.finding => (
       'Finding your ring',
-      'Looking for your COLMI R12 over Bluetooth. Keep it close to your phone.',
+      'Looking for your COLMI ring over Bluetooth. Keep it close to your phone.',
     ),
     RingSyncStage.connecting => (
       'Connecting to your ring',
@@ -343,7 +343,7 @@ String _duration(Duration value) {
   return switch (stage) {
     RingSyncStage.finding => (
       'A procurar o anel',
-      'À procura do seu COLMI R12 por Bluetooth. Mantenha-o perto do telemóvel.',
+      'À procura do seu anel COLMI por Bluetooth. Mantenha-o perto do telemóvel.',
     ),
     RingSyncStage.connecting => (
       'A ligar ao anel',

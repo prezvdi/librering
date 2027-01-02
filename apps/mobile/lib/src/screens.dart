@@ -148,16 +148,16 @@ class RingScanScreen extends ConsumerWidget {
       ),
       RingPairingPhase.scanning => copyFor(
         context,
-        'Looking for a nearby COLMI R12…',
-        'A procurar um COLMI R12 próximo…',
+        'Looking for a nearby COLMI ring…',
+        'A procurar um anel COLMI próximo…',
       ),
       RingPairingPhase.found => copyFor(
         context,
         pairing.selected == null
-            ? '${pairing.candidates.where((candidate) => candidate.exact).length} COLMI R12 rings found. Choose the one you own.'
+            ? '${pairing.candidates.where((candidate) => candidate.exact).length} COLMI rings found. Choose the one you own.'
             : '${pairing.selected!.advertisement.name} is ready for a non-destructive service check.',
         pairing.selected == null
-            ? '${pairing.candidates.where((candidate) => candidate.exact).length} anéis COLMI R12 encontrados. Escolha o seu.'
+            ? '${pairing.candidates.where((candidate) => candidate.exact).length} anéis COLMI encontrados. Escolha o seu.'
             : '${pairing.selected!.advertisement.name} está pronto para uma verificação não destrutiva dos serviços.',
       ),
       RingPairingPhase.connecting => copyFor(
@@ -283,8 +283,8 @@ class RingFoundScreen extends ConsumerWidget {
     final serviceStatus = evidence == null
         ? copyFor(
             context,
-            'Return to pairing to verify an exact R12 service profile.',
-            'Volte ao emparelhamento para verificar um perfil de serviços R12 exato.',
+            'Return to pairing to verify an exact ring service profile.',
+            'Volte ao emparelhamento para verificar um perfil de serviços exato do anel.',
           )
         : copyFor(
             context,
@@ -359,8 +359,8 @@ class RingFoundScreen extends ConsumerWidget {
               pairing.approvedSuiteInProgress
                   ? copyFor(
                       context,
-                      'Capturing every supported read-only R12 channel and retained history. Keep the ring on and stay still; this can take up to five minutes.',
-                      'A capturar todos os canais R12 só de leitura suportados e todo o histórico retido. Mantenha o anel colocado e fique imóvel; pode demorar até cinco minutos.',
+                      'Capturing every supported read-only ring channel and retained history. Keep the ring on and stay still; this can take up to five minutes.',
+                      'A capturar todos os canais do anel só de leitura suportados e todo o histórico retido. Mantenha o anel colocado e fique imóvel; pode demorar até cinco minutos.',
                     )
                   : pairing.approvedSuiteError ??
                         (suite == null
@@ -1249,10 +1249,10 @@ class EvidenceScreen extends ConsumerWidget {
             context,
             demo
                 ? 'LibreRing combines available ring signals. It does not diagnose a sleep condition.'
-                : 'LibreRing preserves the R12 firmware session and stage runs without turning them into a diagnosis or recovery score.',
+                : 'LibreRing preserves the ring firmware session and stage runs without turning them into a diagnosis or recovery score.',
             demo
                 ? 'O LibreRing combina os sinais disponíveis do anel. Não diagnostica problemas de sono.'
-                : 'O LibreRing preserva a sessão e as fases indicadas pelo firmware R12 sem as transformar num diagnóstico ou pontuação de recuperação.',
+                : 'O LibreRing preserva a sessão e as fases indicadas pelo firmware do anel sem as transformar num diagnóstico ou pontuação de recuperação.',
           ),
           style: Theme.of(context).textTheme.bodySmall,
         ),
@@ -1320,8 +1320,8 @@ class EvidenceScreen extends ConsumerWidget {
             title: copyFor(context, 'Raw motion', 'Movimento em bruto'),
             meta: copyFor(
               context,
-              'Not exposed by the verified R12 protocol',
-              'Não exposto pelo protocolo R12 verificado',
+              'Not exposed by the verified ring protocol',
+              'Não exposto pelo protocolo verificado do anel',
             ),
             value: copyFor(context, 'Unavailable', 'Indisponível'),
           ),
@@ -1455,8 +1455,8 @@ class RecoveryScreen extends ConsumerWidget {
           _DateLabel(
             copyFor(
               context,
-              'Evidence boundary · Current R12 firmware',
-              'Limite de evidência · Firmware R12 atual',
+              'Evidence boundary · Current ring firmware',
+              'Limite de evidência · Firmware atual do anel',
             ),
           ),
           const SizedBox(height: 6),
@@ -1473,8 +1473,8 @@ class RecoveryScreen extends ConsumerWidget {
             product?.domain(ProductDomain.recovery).explanation ??
                 copyFor(
                   context,
-                  'Pair and sync a verified R12 before inspecting recovery evidence.',
-                  'Emparelhe e sincronize um R12 verificado antes de inspecionar a evidência de recuperação.',
+                  'Pair and sync a verified ring before inspecting recovery evidence.',
+                  'Emparelhe e sincronize um anel verificado antes de inspecionar a evidência de recuperação.',
                 ),
             style: Theme.of(context).textTheme.bodyLarge,
           ),
@@ -1809,8 +1809,8 @@ class OxygenDetailScreen extends ConsumerWidget {
         Text(
           copyFor(
             context,
-            'The R12 reports minimum–maximum ranges by hour. LibreRing keeps the range intact instead of inventing an average.',
-            'O R12 indica intervalos mínimo–máximo por hora. O LibreRing mantém o intervalo intacto em vez de inventar uma média.',
+            'The ring reports minimum–maximum ranges by hour. LibreRing keeps the range intact instead of inventing an average.',
+            'O anel indica intervalos mínimo–máximo por hora. O LibreRing mantém o intervalo intacto em vez de inventar uma média.',
           ),
           style: Theme.of(context).textTheme.bodySmall,
         ),
@@ -2831,8 +2831,8 @@ class YouScreen extends ConsumerWidget {
                 )
               : copyFor(
                   context,
-                  'COLMI R12 · last reported battery ${dataset.batteryLevel == null ? 'unavailable' : '${dataset.batteryLevel}%'}',
-                  'COLMI R12 · última bateria ${dataset.batteryLevel == null ? 'indisponível' : '${dataset.batteryLevel}%'}',
+                  'COLMI ring · last reported battery ${dataset.batteryLevel == null ? 'unavailable' : '${dataset.batteryLevel}%'}',
+                  'Anel COLMI · última bateria ${dataset.batteryLevel == null ? 'indisponível' : '${dataset.batteryLevel}%'}',
                 ),
           onTap: () => context.push('/you/ring'),
         ),
@@ -2906,8 +2906,8 @@ Future<void> _showAccountExplanation(BuildContext context) => showRingInfo(
   closeLabel: copyFor(context, 'Got it', 'Entendido'),
   body: copyFor(
     context,
-    'No online account needed\nThe supported COLMI R12 connects directly over Bluetooth. Your profile is a name and preferences saved on this phone, not an online account.\n\nNo subscription in this app\nThe current app has no paid tier, billing or subscription-only features. There is no subscription to buy or cancel here.\n\nYour data, on this phone\nLibreRing saves ring history, journal entries and preferences locally. It does not provide a LibreRing cloud account, cloud backup or cross-phone sync. Exporting and sharing are your choice in You → Data and export.',
-    'Sem necessidade de uma conta online\nO COLMI R12 suportado liga-se diretamente por Bluetooth. O seu perfil é um nome e preferências guardados neste telemóvel, não uma conta online.\n\nSem subscrição nesta aplicação\nA aplicação atual não tem plano pago, faturação nem funcionalidades exclusivas de subscrição. Não existe aqui uma subscrição para comprar ou cancelar.\n\nOs seus dados, neste telemóvel\nO LibreRing guarda localmente o histórico do anel, o diário e as preferências. Não disponibiliza conta, cópia de segurança na nuvem nem sincronização entre telemóveis do LibreRing. Exportar e partilhar é uma escolha sua em Perfil → Dados e exportação.',
+    'No online account needed\nThe supported COLMI ring connects directly over Bluetooth. Your profile is a name and preferences saved on this phone, not an online account.\n\nNo subscription in this app\nThe current app has no paid tier, billing or subscription-only features. There is no subscription to buy or cancel here.\n\nYour data, on this phone\nLibreRing saves ring history, journal entries and preferences locally. It does not provide a LibreRing cloud account, cloud backup or cross-phone sync. Exporting and sharing are your choice in You → Data and export.',
+    'Sem necessidade de uma conta online\nO anel COLMI suportado liga-se diretamente por Bluetooth. O seu perfil é um nome e preferências guardados neste telemóvel, não uma conta online.\n\nSem subscrição nesta aplicação\nA aplicação atual não tem plano pago, faturação nem funcionalidades exclusivas de subscrição. Não existe aqui uma subscrição para comprar ou cancelar.\n\nOs seus dados, neste telemóvel\nO LibreRing guarda localmente o histórico do anel, o diário e as preferências. Não disponibiliza conta, cópia de segurança na nuvem nem sincronização entre telemóveis do LibreRing. Exportar e partilhar é uma escolha sua em Perfil → Dados e exportação.',
   ),
 );
 
@@ -2997,7 +2997,7 @@ class _RingDeviceScreenState extends ConsumerState<RingDeviceScreen> {
           child: LibreRingArtwork(kind: LibreRingArtworkKind.ring, size: 144),
         ),
         const SizedBox(height: 20),
-        const _Heading('COLMI R12', fontSize: 34),
+        const _Heading('COLMI Ring', fontSize: 34),
         const SizedBox(height: 8),
         Semantics(
           liveRegion: true,
@@ -3115,8 +3115,8 @@ class _RingDeviceScreenState extends ConsumerState<RingDeviceScreen> {
           title: copyFor(context, 'Ring setup', 'Configurar anel'),
           body: copyFor(
             context,
-            'Find and verify a nearby COLMI R12',
-            'Encontrar e verificar um COLMI R12 próximo',
+            'Find and verify a nearby COLMI ring',
+            'Encontrar e verificar um anel COLMI próximo',
           ),
           onTap: busy ? null : () => context.push('/pairing/scan'),
         ),
@@ -4707,8 +4707,8 @@ class _UnavailableDataCard extends StatelessWidget {
         Text(
           copyFor(
             context,
-            'Pair the verified R12 and sync it. LibreRing never substitutes demo values in production.',
-            'Emparelhe o R12 verificado e sincronize-o. O LibreRing nunca substitui valores de demonstração em produção.',
+            'Pair the verified ring and sync it. LibreRing never substitutes demo values in production.',
+            'Emparelhe o anel verificado e sincronize-o. O LibreRing nunca substitui valores de demonstração em produção.',
           ),
           style: Theme.of(context).textTheme.bodySmall,
         ),

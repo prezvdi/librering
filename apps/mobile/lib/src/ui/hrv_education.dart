@@ -57,7 +57,7 @@ void showHrvEducation(BuildContext context) => showRingInfo(
 );
 
 const _englishGuide = '''What your ring shows
-The number on this screen is the COLMI R12’s firmware index. Its unit and calculation have not been verified. It is not a confirmed HRV measurement in milliseconds, and LibreRing does not use it to calculate recovery or label your health.
+The number on this screen is the COLMI ring’s firmware index. Its unit and calculation have not been verified. It is not a confirmed HRV measurement in milliseconds, and LibreRing does not use it to calculate recovery or label your health.
 
 The timing, not the pulse
 Heart rate counts beats per minute. HRV describes how the gaps between normal heartbeats vary. Your heart does not beat like a perfectly regular clock. Many HRV measurements are expressed in milliseconds.
@@ -69,12 +69,12 @@ What is a good number?
 There is no universal target. With a reliable HRV measurement, compare your own pattern under similar conditions, using the same device and method—not someone else’s score. Higher is not always better, and one low reading is not a diagnosis. These interpretations cannot be assumed for this ring’s index.
 
 How HRV is measured
-An ECG records heartbeat timing; optical wearables estimate it from the pulse. Calculations summarise variation between beats, and different methods can produce different numbers. LibreRing receives the R12 index, not the beat-to-beat intervals needed to verify an HRV calculation.
+An ECG records heartbeat timing; optical wearables estimate it from the pulse. Calculations summarise variation between beats, and different methods can produce different numbers. LibreRing receives the ring index, not the beat-to-beat intervals needed to verify an HRV calculation.
 
-Medical background: Cleveland Clinic, “Heart Rate Variability”; Harvard Health, “What is heart rate variability?”; Oura Member Care, “Heart Rate Variability”. These sources explain HRV generally; they do not validate the R12.''';
+Medical background: Cleveland Clinic, “Heart Rate Variability”; Harvard Health, “What is heart rate variability?”; Oura Member Care, “Heart Rate Variability”. These sources explain HRV generally; they do not validate the ring.''';
 
 const _portugueseGuide = '''O que o seu anel apresenta
-O número neste ecrã é o índice do firmware do COLMI R12. A unidade e o cálculo não foram verificados. Não é uma medição de HRV confirmada em milissegundos, e o LibreRing não o usa para calcular a recuperação nem avaliar a sua saúde.
+O número neste ecrã é o índice do firmware do anel COLMI. A unidade e o cálculo não foram verificados. Não é uma medição de HRV confirmada em milissegundos, e o LibreRing não o usa para calcular a recuperação nem avaliar a sua saúde.
 
 O intervalo, não o pulso
 A frequência cardíaca conta os batimentos por minuto. A HRV descreve como variam os intervalos entre batimentos cardíacos normais. O coração não bate como um relógio perfeitamente regular. Muitas medições de HRV são expressas em milissegundos.
@@ -86,6 +86,6 @@ O que é um bom valor?
 Não existe um objetivo universal. Com uma medição fiável de HRV, compare o seu próprio padrão em condições semelhantes, com o mesmo dispositivo e método—não o valor de outra pessoa. Mais alto nem sempre é melhor, e uma leitura baixa isolada não é um diagnóstico. Estas interpretações não podem ser assumidas para o índice deste anel.
 
 Como se mede a HRV
-Um ECG regista o momento de cada batimento; os dispositivos óticos estimam-no a partir do pulso. Os cálculos resumem a variação entre batimentos, e métodos diferentes podem produzir valores diferentes. O LibreRing recebe o índice do R12, não os intervalos entre batimentos necessários para verificar um cálculo de HRV.
+Um ECG regista o momento de cada batimento; os dispositivos óticos estimam-no a partir do pulso. Os cálculos resumem a variação entre batimentos, e métodos diferentes podem produzir valores diferentes. O LibreRing recebe o índice do anel, não os intervalos entre batimentos necessários para verificar um cálculo de HRV.
 
-Fontes de informação médica: Cleveland Clinic, “Heart Rate Variability”; Harvard Health, “What is heart rate variability?”; Oura Member Care, “Heart Rate Variability”. Estas fontes explicam a HRV em geral; não validam o R12.''';
+Fontes de informação médica: Cleveland Clinic, “Heart Rate Variability”; Harvard Health, “What is heart rate variability?”; Oura Member Care, “Heart Rate Variability”. Estas fontes explicam a HRV em geral; não validam o anel.''';

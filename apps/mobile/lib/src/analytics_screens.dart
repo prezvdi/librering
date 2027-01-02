@@ -580,8 +580,8 @@ class _HeartLabScreenState extends ConsumerState<HeartLabScreen>
             closeLabel: copyFor(context, 'Got it', 'Entendido'),
             body: copyFor(
               context,
-              'This version shows saved pulse readings, with the time each was recorded. Sync brings those readings to your phone; pulling down only refreshes the saved view.\n\nOn-demand pulse is not enabled yet. The R12 can respond to a measurement request, but our device test received warm-up responses without a usable pulse value. A real reading and a reliable stop/cancel sequence still need to be verified before we offer live measurement.\n\nA Bluetooth connection alone does not mean a pulse reading is live. LibreRing will not turn old readings or warm-up responses into a live pulse display.',
-              'Esta versão mostra leituras de pulsação guardadas, com a hora de cada registo. Sincronizar traz essas leituras para o telemóvel; puxar para baixo apenas atualiza a vista dos dados guardados.\n\nA medição de pulsação a pedido ainda não está ativa. O R12 responde ao pedido, mas o nosso teste recebeu respostas de preparação sem um valor utilizável. Ainda é necessário verificar uma leitura real e uma sequência fiável para parar ou cancelar a medição.\n\nUma ligação Bluetooth, por si só, não significa que a leitura seja em direto. O LibreRing não apresenta leituras antigas nem respostas de preparação como pulsação em direto.',
+              'This version shows saved pulse readings, with the time each was recorded. Sync brings those readings to your phone; pulling down only refreshes the saved view.\n\nOn-demand pulse is not enabled yet. The ring can respond to a measurement request, but our device test received warm-up responses without a usable pulse value. A real reading and a reliable stop/cancel sequence still need to be verified before we offer live measurement.\n\nA Bluetooth connection alone does not mean a pulse reading is live. LibreRing will not turn old readings or warm-up responses into a live pulse display.',
+              'Esta versão mostra leituras de pulsação guardadas, com a hora de cada registo. Sincronizar traz essas leituras para o telemóvel; puxar para baixo apenas atualiza a vista dos dados guardados.\n\nA medição de pulsação a pedido ainda não está ativa. O anel responde ao pedido, mas o nosso teste recebeu respostas de preparação sem um valor utilizável. Ainda é necessário verificar uma leitura real e uma sequência fiável para parar ou cancelar a medição.\n\nUma ligação Bluetooth, por si só, não significa que a leitura seja em direto. O LibreRing não apresenta leituras antigas nem respostas de preparação como pulsação em direto.',
             ),
           ),
         ),
@@ -889,7 +889,7 @@ class CapabilitiesScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 20),
         const _MetricHeader(
-          label: 'COLMI R12',
+          label: 'COLMI Ring',
           value: 'What works now',
           note: 'Features supported by this version of LibreRing',
           icon: Icons.radio_button_checked,
@@ -989,7 +989,7 @@ class CapabilitiesScreen extends ConsumerWidget {
         ),
         const _SourceDisclosure(
           'Availability describes what this version of LibreRing supports. Different rings and firmware may behave differently. '
-          'Features appear when their behavior has been verified for the supported R12 protocol.',
+          'Features appear when their behavior has been verified for the supported ring protocol.',
         ),
       ],
     );

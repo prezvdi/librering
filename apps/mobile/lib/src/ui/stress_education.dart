@@ -73,7 +73,7 @@ void showStressEducation(BuildContext context) => showRingInfo(
 );
 
 const _englishGuide = '''What the number means
-This is the COLMI R12’s firmware-reported stress index. For example, 49 means the ring returned an index value of 49. It does not mean 49% stressed, 49 beats per minute, or a clinical stress measurement. Its scale and useful thresholds have not been verified, so LibreRing does not label it relaxed, normal or high.
+This is the COLMI ring’s firmware-reported stress index. For example, 49 means the ring returned an index value of 49. It does not mean 49% stressed, 49 beats per minute, or a clinical stress measurement. Its scale and useful thresholds have not been verified, so LibreRing does not label it relaxed, normal or high.
 
 How is it calculated?
 The calculation happens inside the ring. LibreRing receives the finished number, not a documented formula or the underlying inputs needed to reproduce it. We cannot confirm which signals are used, how they are weighted, or what a change means. We do not substitute a made-up formula.
@@ -87,10 +87,10 @@ A gap means no usable reading was received; it is not zero stress or a relaxed p
 How can I use it?
 You can inspect what your ring recorded, alongside your own notes. This index cannot tell you that you have had a tough day, explain why you feel a certain way, or establish whether you should train or rest. LibreRing does not use it for health labels or automatic wellbeing advice.
 
-Source: R12 protocol and capability review in LibreRing. The firmware data field is documented; its physiological meaning, formula and thresholds remain unverified.''';
+Source: ring protocol and capability review in LibreRing. The firmware data field is documented; its physiological meaning, formula and thresholds remain unverified.''';
 
 const _portugueseGuide = '''O que significa o número
-Este é o índice de stress comunicado pelo firmware do COLMI R12. Por exemplo, 49 significa que o anel devolveu um índice de 49. Não significa 49% de stress, 49 batimentos por minuto nem uma medição clínica de stress. A escala e os limiares úteis não foram verificados, pelo que o LibreRing não o classifica como relaxado, normal ou elevado.
+Este é o índice de stress comunicado pelo firmware do anel COLMI. Por exemplo, 49 significa que o anel devolveu um índice de 49. Não significa 49% de stress, 49 batimentos por minuto nem uma medição clínica de stress. A escala e os limiares úteis não foram verificados, pelo que o LibreRing não o classifica como relaxado, normal ou elevado.
 
 Como é calculado?
 O cálculo é feito dentro do anel. O LibreRing recebe o número final, não uma fórmula documentada nem os dados de base necessários para a reproduzir. Não podemos confirmar quais os sinais usados, o peso de cada um ou o significado de uma alteração. Não substituímos essa informação por uma fórmula inventada.
@@ -104,4 +104,4 @@ Uma lacuna significa que não foi recebida uma leitura utilizável; não signifi
 Como posso utilizá-lo?
 Pode consultar o que o anel registou, em conjunto com as suas próprias notas. Este índice não permite concluir que teve um dia difícil, explicar como se sente ou decidir se deve treinar ou descansar. O LibreRing não o usa para avaliar a saúde nem para sugestões automáticas de bem-estar.
 
-Fonte: revisão do protocolo e das capacidades do R12 no LibreRing. O campo de dados do firmware está documentado; o significado fisiológico, a fórmula e os limiares continuam por verificar.''';
+Fonte: revisão do protocolo e das capacidades do anel no LibreRing. O campo de dados do firmware está documentado; o significado fisiológico, a fórmula e os limiares continuam por verificar.''';

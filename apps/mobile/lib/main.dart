@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
+import 'src/ble/bluetooth_permission.dart';
 import 'src/ble/flutter_reactive_ble_transport.dart';
 import 'src/ble/r12_pairing_client.dart';
 import 'src/storage/data_export_service.dart';
@@ -46,11 +47,17 @@ Future<void> main() async {
     captureMode: captureMode,
     ringDataRepository: ringDataRepository,
   );
+  // Ask for Bluetooth permissions up front so the system dialog appears on
+  // first use, before any BLE scan is started.
+  final bluetoothPermissionOutcome = demoMode
+      ? BluetoothPermissionOutcome.notApplicable
+      : await const BluetoothPermissionService().request();
   runApp(
     LibreRingApp(
       demoMode: demoMode,
       captureMode: captureMode,
       initialLocation: initialLocation,
+      bluetoothPermissionOutcome: bluetoothPermissionOutcome,
       pairingClient: pairingClient,
       ringDataRepository: ringDataRepository,
       journalRepository: journalRepository,

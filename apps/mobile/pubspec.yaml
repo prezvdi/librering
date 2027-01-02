@@ -1,13 +1,15 @@
 name: librering_mobile
 description: LibreRing evidence-first mobile application.
 publish_to: none
-version: 1.5.0+17
+version: 1.5.0+18
 
 environment:
   sdk: ^3.13.1
 
 dependencies:
   crypto: 3.0.7
+  device_info_plus: ^13.3.0
+  permission_handler: ^13.1.1
   flutter:
     sdk: flutter
   flutter_localizations:

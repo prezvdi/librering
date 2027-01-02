@@ -163,7 +163,7 @@ class _RefinedTodayScreenState extends ConsumerState<RefinedTodayScreen>
         else if (analytics == null)
           RingEmptyState(
             title: 'Your day starts here.',
-            body: 'Connect your COLMI R12 to bring your sleep, movement and daily readings together.',
+            body: 'Connect your COLMI ring to bring your sleep, movement and daily readings together.',
             action: 'Connect your ring',
             onAction: () => context.push('/pairing/scan'),
           )
