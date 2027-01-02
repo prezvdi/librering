@@ -84,13 +84,13 @@ Full changelog · [Earlier QA record](docs/testing/refresh-haptics-2026-09-07.md
 
 ## Ring compatibility
 
-**Only the maintainer's own COLMI ring has been physically tested with LibreRing.**
+**Only the maintainer's own COLMI R09 & R12 rings have been physically tested with LibreRing.**
 The current app is enabled for its verified firmware, `RT09_3.10.22_260420`.
 
 | Ring | LibreRing status |
 | --- | --- |
-| COLMI R9 & R12 (QRing family), verified firmware above | Tested: the current supported path; see the signal limits below |
-| COLMI R02, R03, R06, R07, R10 (QRing hardware variants) | Promising protocol-family candidates: R10 coded for, but not not tested in LibreRing |
+| COLMI R09 & R12 (QRing family), verified firmware above | Tested: the current supported path; see the signal limits below |
+| COLMI R02, R03, R06, R07, R10 (QRing hardware variants) | Promising protocol-family candidates: R10 coded for but not yet physically tested; others not tested or enabled in LibreRing |
 | Yawell R05, R10, R11 (QRing hardware variants) | Related candidates: not tested or enabled in LibreRing; Yawell and COLMI model numbers are not interchangeable |
 | Other firmware versions, QRing rebrands or model variants | Unverified: assess the exact hardware and firmware first |
 
