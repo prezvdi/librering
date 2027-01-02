@@ -80,18 +80,19 @@ distribution; earlier QA history is under `docs/testing`.
 - **Stricter ring matching and CI reliability** landed earlier in the 1.5.0
   line, including fail-closed behaviour for unknown firmware.
 
-Full changelog · Earlier QA record · In-app explanation guide
+Full changelog · [Earlier QA record](docs/testing/refresh-haptics-2026-09-07.md) · [In-app explanation guide](docs/testing/in-app-explanations-2026-09-05.md)
 
 ## Ring compatibility
 
 **Only the maintainer's own COLMI ring has been physically tested with LibreRing.**
 The current app is enabled for its verified firmware, `RT11CR_1.00.09_260424`.
 
-Ring	LibreRing status
-COLMI ring (QRing family), verified firmware above	Tested: the current supported path; see the signal limits below
-COLMI R02, R03, R06, R07, R09, R10 (QRing hardware variants)	Promising protocol-family candidates: not tested or enabled in LibreRing
-Yawell R05, R10, R11 (QRing hardware variants)	Related candidates: not tested or enabled in LibreRing; Yawell and COLMI model numbers are not interchangeable
-Other firmware versions, QRing rebrands or model variants	Unverified: assess the exact hardware and firmware first
+| Ring | LibreRing status |
+| --- | --- |
+| COLMI ring (QRing family), verified firmware above | Tested: the current supported path; see the signal limits below |
+| COLMI R02, R03, R06, R07, R09, R10 (QRing hardware variants) | Promising protocol-family candidates: not tested or enabled in LibreRing |
+| Yawell R05, R10, R11 (QRing hardware variants) | Related candidates: not tested or enabled in LibreRing; Yawell and COLMI model numbers are not interchangeable |
+| Other firmware versions, QRing rebrands or model variants | Unverified: assess the exact hardware and firmware first |
 
 Why these candidates? [Gadgetbridge's Yawell/COLMI documentation](https://gadgetbridge.org/gadgets/rings/yawell/)
 groups them in the related QRing family, and the
@@ -105,7 +106,7 @@ companion apps. QRing is a useful clue, not a compatibility guarantee. Please
 don't buy an untested ring on the assumption LibreRing already supports it.
 
 Own one of these rings? Help turn a candidate into verified support:
-compatibility evidence and testing checklist.
+[compatibility evidence and testing checklist](docs/COMPATIBILITY.md).
 
 ## What your ring can supply
 
@@ -113,22 +114,23 @@ The current production path is deliberately gated to one physically inspected
 COLMI ring running firmware `RT11CR_1.00.09_260424`. Protocol correctness is
 tested; physiological accuracy is not independently validated.
 
-Signal or capability	Current status	What LibreRing says
-Local BLE pairing and device facts	Supported	Exact-family discovery, service validation, battery, and firmware
-Activity history	Supported	Steps and firmware-estimated distance; "Ring energy value" has unverified units and is not presented as confirmed active calories
-Pulse history	Supported	Recorded BPM-like samples with gaps preserved; not a diagnosis
-Sleep history	Supported	Firmware session and stage-duration estimates; not EEG
-Blood oxygen history	Supported	Hourly firmware minimum and maximum ranges; not medical oximetry
-Firmware "HRV" field	Exploratory	Shown only as an opaque firmware index, never RMSSD or SDNN
-Firmware stress field	Exploratory	Shown only as an opaque vendor index, never emotional or clinical stress
-Live pulse / oxygen	Not enabled in production	Owned-device tests returned warm-up packets, not usable readings; a Bluetooth connection is not live measurement
-Temperature, blood pressure, respiration, VO₂ max, ring GPS	Unsupported	Not shown as measured ring data
-Recovery / readiness score	Not enabled from ring data	LibreRing does not manufacture a score from unsupported inputs
+| Signal or capability | Current status | What LibreRing says |
+| --- | --- | --- |
+| Local BLE pairing and device facts | Supported | Exact-family discovery, service validation, battery, and firmware |
+| Activity history | Supported | Steps and firmware-estimated distance; "Ring energy value" has unverified units and is not presented as confirmed active calories |
+| Pulse history | Supported | Recorded BPM-like samples with gaps preserved; not a diagnosis |
+| Sleep history | Supported | Firmware session and stage-duration estimates; not EEG |
+| Blood oxygen history | Supported | Hourly firmware minimum and maximum ranges; not medical oximetry |
+| Firmware "HRV" field | Exploratory | Shown only as an opaque firmware index, never RMSSD or SDNN |
+| Firmware stress field | Exploratory | Shown only as an opaque vendor index, never emotional or clinical stress |
+| Live pulse / oxygen | Not enabled in production | Owned-device tests returned warm-up packets, not usable readings; a Bluetooth connection is not live measurement |
+| Temperature, blood pressure, respiration, VO₂ max, ring GPS | Unsupported | Not shown as measured ring data |
+| Recovery / readiness score | Not enabled from ring data | LibreRing does not manufacture a score from unsupported inputs |
 
-See the ring evidence record and
-protocol matrix for commands, confidence levels,
+See the [ring evidence record](docs/protocol/colmi-r12-evidence.md) and
+[protocol matrix](docs/protocol/colmi-qring.md) for commands, confidence levels,
 fixtures, and remaining physical-device work. The
-live-measurement acceptance checklist
+[live-measurement acceptance checklist](docs/testing/live-pulse-acceptance-2026-09-07.md)
 explains why live pulse and oxygen are still gated.
 
 ## Screen gallery
@@ -162,6 +164,14 @@ accuracy. The current release is **1.5.0 (18)**; fresh captures are welcome.
 </table>
 
 ## Architecture
+```mermaid
+flowchart LR
+    R["COLMI ring"] -->|bounded BLE sync| D[ring_ble + ring_colmi_qring]
+    D -->|decoded records only| L[local repository]
+    L --> U[Flutter UI]
+    J[manual context] -->|separate provenance| L
+    L -->|confirmed action| E[JSON + CSV export]
+```
 
 - Raw BLE captures and stable device identifiers cannot enter the repository API.
 - Sync is duplicate-safe, bounded, and fail-closed for unknown firmware.
@@ -208,7 +218,7 @@ CI runs the analyzer and test suite on every push and pull request; see
 [Actions](https://github.com/prezvdi/librering/actions) for current results.
 The earlier 1.3.2 preflight passed **427 tests** with a clean analyzer, and
 package-level protocol tests are separate; see the
-QA record for exact commands and
+[QA record](docs/testing/refresh-haptics-2026-09-07.md) for exact commands and
 results. The scoring sandbox uses fictional data and is not production scoring
 or clinical validation.
 
@@ -218,14 +228,15 @@ remain separate checks.
 
 ## Project map
 
-Path	Purpose
-apps/mobile	Flutter app for Android
-packages/ring_ble	Transport-independent BLE and sync contracts
-packages/ring_colmi_qring	Fail-closed COLMI/QRing packet decoding
-packages/ring_core	Health-domain records and provenance
-packages/ring_design_system	LibreRing tokens and reusable UI components
-docs/protocol	Ring evidence, command matrix, and fixture policy
-research/scoring	Independent, synthetic scoring research, not production scoring
+| Path | Purpose |
+| --- | --- |
+| apps/mobile | Flutter app for Android |
+| packages/ring_ble | Transport-independent BLE and sync contracts |
+| packages/ring_colmi_qring | Fail-closed COLMI/QRing packet decoding |
+| packages/ring_core | Health-domain records and provenance |
+| packages/ring_design_system | LibreRing tokens and reusable UI components |
+| docs/protocol | Ring evidence, command matrix, and fixture policy |
+| research/scoring | Independent, synthetic scoring research, not production scoring |
 
 ## Looking for an open smart-ring app?
 
@@ -249,7 +260,7 @@ device testers, privacy reviewers, and designers who value clarity over fake
 certainty.
 
 Start with the contribution guide, the
-roadmap, or an issue labelled
+[roadmap](docs/ROADMAP.md), or an issue labelled
 [`good first issue`](https://github.com/prezvdi/librering/labels/good%20first%20issue).
 Never post personal health data, stable device identifiers, or raw captures in a
 public issue.
@@ -258,4 +269,4 @@ public issue.
 
 Original LibreRing code and assets are licensed under
 Apache-2.0. Reference projects informed protocol facts and design
-research only; see third-party notices.
+research only; see [third-party notices](THIRD_PARTY_NOTICES.md).
