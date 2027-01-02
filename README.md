@@ -85,7 +85,7 @@ Full changelog · [Earlier QA record](docs/testing/refresh-haptics-2026-09-07.md
 ## Ring compatibility
 
 **Only the maintainer's own COLMI ring has been physically tested with LibreRing.**
-The current app is enabled for its verified firmware, `RT11CR_1.00.09_260424`.
+The current app is enabled for its verified firmware, `RT09_3.10.22_260420`.
 
 | Ring | LibreRing status |
 | --- | --- |
@@ -111,7 +111,7 @@ Own one of these rings? Help turn a candidate into verified support:
 ## What your ring can supply
 
 The current production path is deliberately gated to one physically inspected
-COLMI ring running firmware `RT11CR_1.00.09_260424`. Protocol correctness is
+COLMI ring running firmware `RT09_3.10.22_260420`. Protocol correctness is
 tested; physiological accuracy is not independently validated.
 
 | Signal or capability | Current status | What LibreRing says |
