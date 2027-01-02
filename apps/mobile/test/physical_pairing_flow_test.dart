@@ -259,7 +259,7 @@ void main() {
 
     expect(find.byKey(const Key('screen-today')), findsOneWidget);
     expect(
-      find.text('More than one R12 was found. Use device setup to choose one.'),
+      find.text('More than one ring was found. Use device setup to choose one.'),
       findsOneWidget,
     );
     expect(client.connectCount, 0);
@@ -292,7 +292,7 @@ void main() {
     expect(find.byKey(const Key('screen-today')), findsOneWidget);
     expect(
       find.text(
-        'The R12 is connected elsewhere or is not advertising. Force-close QRing, wake the ring, and try again.',
+        'The ring is connected elsewhere or is not advertising. Force-close QRing, wake the ring, and try again.',
       ),
       findsOneWidget,
     );

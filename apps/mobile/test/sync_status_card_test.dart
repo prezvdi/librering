@@ -198,8 +198,8 @@ void main() {
       for (final entry in [
         (
           RingSyncStage.failed,
-          'More than one R12 was found. Use device setup to choose one.',
-          'Foi encontrado mais de um R12. Abra a configuração do anel para escolher um.',
+          'More than one ring was found. Use device setup to choose one.',
+          'Foi encontrado mais de um anel. Abra a configuração do anel para escolher um.',
         ),
         (
           RingSyncStage.partial,

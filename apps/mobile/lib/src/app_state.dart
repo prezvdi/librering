@@ -521,7 +521,7 @@ class RingPairingController extends Notifier<RingPairingState> {
     _candidates.clear();
     state = const RingPairingState(
       phase: RingPairingPhase.scanning,
-      message: 'Looking for a nearby COLMI R12…',
+      message: 'Looking for a nearby COLMI ring…',
     );
     _scanSubscription = client
         .scan(timeout: _discoveryTimeout)
@@ -555,10 +555,10 @@ class RingPairingController extends Notifier<RingPairingState> {
       candidates: candidates,
       selected: selected,
       message: exactCandidates.isEmpty
-          ? 'A QRing-family device is nearby, but its R12 identity is not confirmed.'
+          ? 'A QRing-family device is nearby, but its identity is not confirmed.'
           : exactCandidates.length == 1
           ? '${selected!.advertisement.name} is ready to verify.'
-          : '${exactCandidates.length} COLMI R12 rings were found. Choose one to verify.',
+          : '${exactCandidates.length} COLMI rings were found. Choose one to verify.',
     );
   }
 
@@ -578,7 +578,7 @@ class RingPairingController extends Notifier<RingPairingState> {
         candidates: candidates,
         selected: selected,
         message: selected == null
-            ? '${exactCandidates.length} COLMI R12 rings were found. Choose one to verify.'
+            ? '${exactCandidates.length} COLMI rings were found. Choose one to verify.'
             : '${selected.advertisement.name} is ready to verify.',
       );
       return;
@@ -587,8 +587,8 @@ class RingPairingController extends Notifier<RingPairingState> {
       phase: RingPairingPhase.failed,
       candidates: candidates,
       message: candidates.isEmpty
-          ? 'No COLMI R12 was found. If QRing is open, close it and try again.'
-          : 'A QRing-family device was found, but it did not advertise an exact COLMI R12 identity.',
+          ? 'No COLMI ring was found. If QRing is open, close it and try again.'
+          : 'A QRing-family device was found, but it did not advertise a supported ring identity.',
     );
   }
 
@@ -837,7 +837,7 @@ class RingPairingController extends Notifier<RingPairingState> {
       evidence: null,
       syncInProgress: true,
       syncError: null,
-      message: 'Looking for your nearby R12…',
+      message: 'Looking for your nearby ring…',
     );
     try {
       await _scanSubscription?.cancel();
@@ -868,10 +868,10 @@ class RingPairingController extends Notifier<RingPairingState> {
           phase: RingPairingPhase.failed,
           candidates: candidates,
           syncError: exact.isNotEmpty
-              ? 'More than one R12 was found. Use device setup to choose one.'
+              ? 'More than one ring was found. Use device setup to choose one.'
               : candidates.isEmpty
-              ? 'The R12 is connected elsewhere or is not advertising. Force-close QRing, wake the ring, and try again.'
-              : 'A nearby QRing-family device was seen, but it did not advertise its R12 identity. Keep it close and try again.',
+              ? 'The ring is connected elsewhere or is not advertising. Force-close QRing, wake the ring, and try again.'
+              : 'A nearby QRing-family device was seen, but it did not advertise a supported ring identity. Keep it close and try again.',
         );
         return;
       }

@@ -8,7 +8,9 @@ import 'package:ring_design_system/ring_design_system.dart';
 
 import 'src/app_state.dart';
 import 'src/analytics_screens.dart';
+import 'src/ble/bluetooth_permission.dart';
 import 'src/ble/r12_pairing_client.dart';
+import 'src/localized_copy.dart';
 import 'src/product_system_screens.dart';
 import 'src/screens.dart';
 import 'src/storage/data_export_service.dart';
@@ -45,6 +47,7 @@ class LibreRingApp extends StatelessWidget {
     this.dataExportService,
     this.currentLocalTime,
     this.preferencesRepository,
+    this.bluetoothPermissionOutcome = BluetoothPermissionOutcome.notApplicable,
     super.key,
   });
 
@@ -53,6 +56,7 @@ class LibreRingApp extends StatelessWidget {
   final String initialLocation;
   final Locale? locale;
   final RingPairingClient? pairingClient;
+  final BluetoothPermissionOutcome bluetoothPermissionOutcome;
   final RingDataRepository? ringDataRepository;
   final JournalRepository? journalRepository;
   final DataExportService? dataExportService;
@@ -82,22 +86,77 @@ class LibreRingApp extends StatelessWidget {
             preferencesRepository,
           ),
       ],
-      child: _LibreRingShell(initialLocation: initialLocation, locale: locale),
+      child: _LibreRingShell(
+        initialLocation: initialLocation,
+        locale: locale,
+        bluetoothPermissionOutcome: bluetoothPermissionOutcome,
+      ),
     );
   }
 }
 
 class _LibreRingShell extends StatefulWidget {
-  const _LibreRingShell({required this.initialLocation, this.locale});
+  const _LibreRingShell({
+    required this.initialLocation,
+    this.locale,
+    this.bluetoothPermissionOutcome = BluetoothPermissionOutcome.notApplicable,
+  });
 
   final String initialLocation;
   final Locale? locale;
+  final BluetoothPermissionOutcome bluetoothPermissionOutcome;
 
   @override
   State<_LibreRingShell> createState() => _LibreRingShellState();
 }
 
 class _LibreRingShellState extends State<_LibreRingShell> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.bluetoothPermissionOutcome == BluetoothPermissionOutcome.denied) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _showBluetoothPermissionDialog(context);
+      });
+    }
+  }
+
+  Future<void> _showBluetoothPermissionDialog(BuildContext context) async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(
+          copyFor(
+            dialogContext,
+            'Bluetooth permission needed',
+            'Permissão de Bluetooth necessária',
+          ),
+        ),
+        content: Text(
+          copyFor(
+            dialogContext,
+            'LibreRing needs the “Nearby devices” permission to find and sync your ring. Grant it in Settings, then come back.',
+            'O LibreRing precisa da permissão “Dispositivos próximos” para encontrar e sincronizar o seu anel. Conceda-a nas Definições e volte depois.',
+          ),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(copyFor(dialogContext, 'Not now', 'Agora não')),
+          ),
+          FilledButton(
+            onPressed: () async {
+              Navigator.of(dialogContext).pop();
+              await const BluetoothPermissionService().openAppSettingsPage();
+            },
+            child: Text(copyFor(dialogContext, 'Open settings', 'Abrir definições')),
+          ),
+        ],
+      ),
+    );
+  }
+
   late final GoRouter _router = GoRouter(
     initialLocation: widget.initialLocation,
     routes: <RouteBase>[

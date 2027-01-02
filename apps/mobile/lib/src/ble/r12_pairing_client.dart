@@ -185,7 +185,7 @@ class PhysicalR12PairingClient
     );
     final dataset = result.dataset;
     if (dataset == null) {
-      throw StateError('The verified R12 sync returned no dataset.');
+      throw StateError('The verified ring sync returned no dataset.');
     }
     return dataset;
   }
