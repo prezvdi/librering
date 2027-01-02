@@ -11,6 +11,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async {
+    if (!Platform.isMacOS) return;
     await _loadFont(
       'Helvetica Neue',
       File('/System/Library/Fonts/HelveticaNeue.ttc'),
